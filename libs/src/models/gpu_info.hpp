@@ -29,15 +29,3 @@ struct GPUInfo {
         modelName; 
     } 
 }; 
-
-/*
-                gpu.id(),
-                "vendor:", gpu.vendor(),
-                "model:", gpu.name(),
-                "driverVersion:", gpu.driverVersion(),
-                "memory [MiB]:", bytes_to_MiB(gpu.memory_Bytes()),
-                "frequency:", gpu.frequency_MHz(),
-                "cores:", gpu.num_cores(),
-                "vendor_id:", gpu.vendor_id(),
-                "device_id:", gpu.device_id());
-*/

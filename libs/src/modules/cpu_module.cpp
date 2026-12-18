@@ -1,14 +1,5 @@
 #include "cpu_module.h"
 
-#ifdef __linux
-#include <hwinfo/hwinfo.h>
-#include <hwinfo/cpu.h>
-#endif
-#ifdef WIN32
-// #include <hwinfo/hwinfo.h>
-// #include <hwinfo/cpu.h>
-#endif
-
 #include <stdexcept>
 
 CPUModule::CPUModule() : Module() {
@@ -46,31 +37,9 @@ std::string CPUModule::displayFeatures() const {
 // private
 std::vector<CPUInfo> CPUModule::getCPUInfo() {
 #ifdef WIN32
-	throw std::runtime_error("Disabled temporaly due to a linker issue");
+	throw std::runtime_error("Not Implemented Yet!");
 #elif __linux__
-
-	std::vector<hwinfo::CPU> cpus_obj = hwinfo::getAllCPUs();
-	auto cpus = std::vector<CPUInfo>();
-
-	if (cpus_obj.empty()) {
-		return {};
-	}
-
-	for (auto& cpu : cpus_obj) {
-		auto new_cpu = CPUInfo {
-			cpu.vendor(),
-			cpu.modelName(),
-			-1, 
-			-1, 
-			-1, // cpu.numPhysicalCores(),
-			1,// cpu.numLogicalCores(), 
-			-1, // cpu.L1CacheSize_Bytes(), 
-			-1, // cpu.L2CacheSize_Bytes(),
-			-1 // cpu.L3CacheSize_Bytes()
-		};
-		cpus.push_back(new_cpu);
-	}
-	return cpus;
+	throw std::runtime_error("Not Implemented Yet!");
 #elif __FreeBSD__
 	std::vector<CPUInfo> cpu {
 		CPUInfo {

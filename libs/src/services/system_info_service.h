@@ -2,9 +2,6 @@
 
 #include "../os_type.hpp"
 #include <string>
-#include <vector>
-#include "../models/cpu_info.hpp"
-#include "../models/gpu_info.hpp"
 
 class SystemInfoService {
 

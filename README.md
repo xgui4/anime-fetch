@@ -12,8 +12,6 @@ This is a work in progress experimental cross-platform version of [xgui4/wpfetch
   - License : [MIT](LICENSE.lib.txt)
 - GUI
   - QT 6
-- CLI
-  - Curses
 
 ## Recommended System Requirement
 

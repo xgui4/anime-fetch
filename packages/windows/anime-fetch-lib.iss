@@ -3,7 +3,7 @@
 ; Non-commercial use only
 
 #define MyAppName "anime-fetch-lib"
-#define MyAppVersion "0.0.0.1"
+#define MyAppVersion "0.0.0.10"
 #define MyAppPublisher "Xgui4"
 #define MyAppURL "https://github.com/Anime-Fetch"
 #define MyAppExeName "Anime-Fetch-GUI.exe"
@@ -50,9 +50,9 @@ Name: "french"; MessagesFile: "compiler:Languages\French.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "C:\Users\Xgui4-Dev\develop\anime-fetch\out\build\release\gui\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
-Source: "C:\Users\Xgui4-Dev\develop\anime-fetch\out\build\release\gui\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "C:\Users\Xgui4-Dev\develop\anime-fetch\assets\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\..\out\build\release\gui\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\out\build\release\gui\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\..\assets\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 
 [Icons]

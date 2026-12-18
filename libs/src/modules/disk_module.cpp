@@ -2,15 +2,6 @@
 #include "models/disk_info.hpp"
 #include <string>
 
-#ifdef __linux
-#include <hwinfo/hwinfo.h>
-#include <hwinfo/disk.h>
-#endif
-#ifdef WIN32
-// #include <hwinfo/hwinfo.h>
-// #include <hwinfo/disk.h>
-#endif
-
 #include <stdexcept>
 
 DiskModule::DiskModule() : Module() {

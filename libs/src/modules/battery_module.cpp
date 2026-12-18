@@ -2,12 +2,6 @@
 #include "models/battery_info.hpp"
 #include <stdexcept>
 
-#ifdef WIN32
-#include <hwinfo/hwinfo.h>
-#elif __linux__
-#include <hwinfo/hwinfo.h>
-#endif
-
 BatteryModule::BatteryModule() : Module() {
 
 }
@@ -47,25 +41,5 @@ std::string BatteryModule::displayFeatures() const {
 }
 
 std::vector<BatteryInfo> BatteryModule::getBatteryInfo() {
-#ifdef __linux__
-	std::vector<hwinfo::Battery> batteries_obj = hwinfo::getAllBatteries();
-	auto batteries = std::vector<BatteryInfo>();
-
-	if (batteries_obj.empty()) {
-		return {};
-	}
-
-	for (auto& battery : batteries_obj) {
-		auto new_bat = BatteryInfo{
-			battery.vendor(),
-			battery.model(),
-			battery.technology(),
-			battery.capacity(),
-			std::to_string(battery.charging())
-		}; 
-		batteries.push_back(new_bat); 
-	}
-	return batteries; 
-#endif
-	throw std::runtime_error("Platform not supprted yet");
+	throw std::runtime_error("Not Implemented Yet!");
 }

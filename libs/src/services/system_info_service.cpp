@@ -8,18 +8,6 @@
   #include <sys/sysctl.h>
 #endif
 
-#ifdef __linux__
- #include <hwinfo/cpu.h>
- #include <hwinfo/os.h>
- #include <hwinfo/ram.h>
- #include <hwinfo/hwinfo.h>
-#elif _WIN32
- #include <hwinfo/cpu.h>
- #include <hwinfo/os.h>
- #include <hwinfo/ram.h>
- #include <hwinfo/hwinfo.h>
-#endif
-
 #include <stdexcept>
 #include <modules/cpu_module.h>
 #include <modules/gpu_module.h>
@@ -79,23 +67,6 @@ std::string SystemInfoService::getSystemInfo() const {
 }
 
 std::string SystemInfoService::getOperatingSystemInfo() const {
-  #ifdef __linux__
-    try {
-      return "OS : " +  hwinfo::OS().name(); 
-    }
-    catch (std::runtime_error error) {
-      std::cout << create_error_str_from_runtime_error(error)<< std::endl;; 
-      return "OS : Unknow"; 
-    }
-#elif _WIN32
-    try {
-        return "OS : " + hwinfo::OS().name();
-    }
-    catch (std::runtime_error error) {
-        std::cout << create_error_str_from_runtime_error(error) << std::endl;
-        return "OS : Unknow";
-    }
-  #endif
   #ifdef __unix
     return  "OS : " + exec("uname -ns"); 
   #endif
@@ -103,24 +74,7 @@ std::string SystemInfoService::getOperatingSystemInfo() const {
 }
 
 std::string SystemInfoService::getKernelName() const {
-  #ifdef __linux__
-      try {
-        return "Kernel : " +  hwinfo::OS().kernel(); 
-      }
-      catch (std::runtime_error error) {
-        std::cout << create_error_str_from_runtime_error(error) << std::endl;; 
-        return "Kernel : Unknow"; 
-      }
-  #elif _WIN32
-    try {
-        return "Kernel : " + hwinfo::OS().kernel();
-    }
-    catch (std::runtime_error error) {
-        std::cout << create_error_str_from_runtime_error(error) << std::endl;
-        ;
-        return "Kernel : Unknow";
-    }
-  #elif __unix
+  #ifdef __unix
     return  "Kernel : " + exec("uname -Kpr"); 
   #endif
   return "Kernel : Unknown";
@@ -161,17 +115,8 @@ std::string SystemInfoService::getMemoryInfo() const {
       return "Kernel : Unknow"; 
     }
   #elif _WIN32
-    try {
-        long bytes = hwinfo::Memory().total_Bytes();
-        return "Memory : " + bytes_to_gigabytes(bytes)  + "GB";
-    }
-    catch (std::runtime_error error) {
-        std::cout << create_error_str_from_runtime_error(error) << std::endl;
-        ;
-        return "Kernel : Unknow";
-    }
-  #endif
-  #ifdef __FreeBSD__
+    return "Kernel : Unknow";
+  #elif __FreeBSD__
     return  "Memory : " + exec("sysctl -n hw.realmem"); 
   #endif
    return "TBD";     
