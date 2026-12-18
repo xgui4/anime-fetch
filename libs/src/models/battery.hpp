@@ -2,7 +2,7 @@
 
 #include <string>
 
-struct BatteryInfo {
+struct Battery {
     std::string vendorName; 
     std::string modelName; 
     std::string technology; 

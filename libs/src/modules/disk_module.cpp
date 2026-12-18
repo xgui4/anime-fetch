@@ -1,5 +1,5 @@
 #include "disk_module.h"
-#include "models/disk_info.hpp"
+#include "models/disk.hpp"
 #include <string>
 
 #include <stdexcept>
@@ -13,23 +13,19 @@ DiskModule::~DiskModule() {
 }
 
 std::string DiskModule::display() const {
-	std::string disk_info_string = "";
-	for (DiskInfo cpu : this->_disks) {
-		disk_info_string += cpu.display() + "\n";
+	std::string disk_string = "";
+	for (Disk cpu : this->_disks) {
+		disk_string += cpu.display() + "\n";
 	}
-	return disk_info_string;
-}
-
-std::string DiskModule::displayWithArgs(std::vector<std::any>) const {
-	return std::string();
+	return disk_string;
 }
 
 std::string DiskModule::displayMinimal() const {
-	std::string disk_info_string = ""; 
-	for (DiskInfo disk : this->_disks) {
-		disk_info_string += disk.displayMinimal() + "\n"; 
+	std::string disk_string = ""; 
+	for (Disk disk : this->_disks) {
+		disk_string += disk.displayMinimal() + "\n"; 
 	}
-	return disk_info_string; 
+	return disk_string; 
 }
 
 std::string DiskModule::displayFeatures() const {
@@ -37,7 +33,7 @@ std::string DiskModule::displayFeatures() const {
 }
 
 // private
-std::vector<DiskInfo> DiskModule::getDiskInfo() {
-    return std::vector<DiskInfo>(); 
+std::vector<Disk> DiskModule::getDiskInfo() {
+    return std::vector<Disk>(); 
 }
 

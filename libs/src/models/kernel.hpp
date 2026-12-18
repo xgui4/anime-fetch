@@ -2,7 +2,7 @@
 
 #include <string>
 
-struct KernelInfo{
+struct Kernel{
     std::string name; 
 
     std::string display() const {

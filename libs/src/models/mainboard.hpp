@@ -2,7 +2,7 @@
 
 #include <string>
 
-struct MainboardInfo {
+struct Mainboard {
     std::string vendorName; 
     std::string modelName; 
     std::string version; 

@@ -1,20 +1,18 @@
 #pragma once
 
-#include "../models/kernel_info.hpp"
+#include "../models/kernel.hpp"
 #include "module.hpp"
 
-class KernelInfoModule : public Module {
+class KernelModule : public Module {
 public:
-	KernelInfoModule();
-	~KernelInfoModule();
+	KernelModule();
+	~KernelModule();
 
 	std::string display() const override;
-	std::string displayWithArgs(std::vector<std::any>) const override;
 	std::string displayMinimal() const override;
 	std::string displayFeatures() const override;
 
 private:
-	KernelInfo kernelInfo;
-
+	Kernel kernel;
 	std::string getKernelInfo();
 }; 

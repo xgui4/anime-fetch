@@ -1,45 +1,45 @@
 #include "battery_module.h"
-#include "models/battery_info.hpp"
+#include "models/battery.hpp"
 #include <stdexcept>
+#include <vector>
 
 BatteryModule::BatteryModule() : Module() {
-
+	this->_batteries = getBatteryInfo(); 
 }
 
 BatteryModule::~BatteryModule() {
 }
 
 std::string BatteryModule::display() const {
-	std::string batteries_info_string = "";
+	std::string batteries_string = "";
 
 	int index = 0; 
 	
-	for (BatteryInfo bat : this->batterties)
+	for (Battery bat : this->_batteries)
 	{
-		batteries_info_string += bat.display();
+		batteries_string += bat.display();
 	}
-	return batteries_info_string; 	
-}
-
-std::string BatteryModule::displayWithArgs(std::vector<std::any>) const {
-	return std::string();
+	return batteries_string; 	
 }
 
 std::string BatteryModule::displayMinimal() const {
 	std::string batteries_info_string = "";
 
 	int index = 0; 
-	for (BatteryInfo bat : this->batterties)
+	for (Battery bat : this->_batteries)
 	{
 		batteries_info_string += bat.displayMinimal();
 	}
 	return batteries_info_string; 	
 }
 
+/**
+	#TODO : To be implemented
+ */
 std::string BatteryModule::displayFeatures() const {
-	return std::string();
+	throw std::runtime_error("Not Implemented Yet!");
 }
 
-std::vector<BatteryInfo> BatteryModule::getBatteryInfo() {
+std::vector<Battery> BatteryModule::getBatteryInfo() {
 	throw std::runtime_error("Not Implemented Yet!");
 }

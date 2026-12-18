@@ -11,23 +11,19 @@ CPUModule::~CPUModule() {
 }
 
 std::string CPUModule::display() const {
-	std::string cpu_info_string = "";
-	for (CPUInfo cpu : this->_cpus) {
-		cpu_info_string += cpu.display() + "\n";
+	std::string cpu_string = "";
+	for (CPU cpu : this->_cpus) {
+		cpu_string += cpu.display() + "\n";
 	}
-	return cpu_info_string;
-}
-
-std::string CPUModule::displayWithArgs(std::vector<std::any>) const {
-	throw std::runtime_error("Not Implemented Yet!");
+	return cpu_string;
 }
 
 std::string CPUModule::displayMinimal() const {
-	std::string cpu_info_string = ""; 
-	for (CPUInfo cpu : this->_cpus) {
-		cpu_info_string += cpu.displayMinimal() + "\n"; 
+	std::string cpu_string = ""; 
+	for (CPU cpu : this->_cpus) {
+		cpu_string += cpu.displayMinimal() + "\n"; 
 	}
-	return cpu_info_string; 
+	return cpu_string; 
 }
 
 std::string CPUModule::displayFeatures() const {
@@ -35,13 +31,13 @@ std::string CPUModule::displayFeatures() const {
 }
 
 // private
-std::vector<CPUInfo> CPUModule::getCPUInfo() {
+std::vector<CPU> CPUModule::getCPUInfo() {
 #ifdef WIN32
 	throw std::runtime_error("Not Implemented Yet!");
 #elif __linux__
 	throw std::runtime_error("Not Implemented Yet!");
 #elif __FreeBSD__
-	std::vector<CPUInfo> cpu {
+	std::vector<CPU> cpu {
 		CPUInfo {
 			"",
 			exec("sysctl -n hw.model"),

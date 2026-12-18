@@ -4,7 +4,7 @@
 
 const double BYTES_PER_GIBIBYTE = 1024 * 1024 * 1024;
 
-struct GPUInfo {
+struct GPU {
     std::string vendorName; 
     std::string modelName; 
     double memoryInBytes = -1;  

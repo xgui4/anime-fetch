@@ -2,7 +2,7 @@
 
 #include <string>
 
-struct MemoryInfo {
+struct Memory {
     std::string vendorName;
     std::string modelName; 
     std::string name; 

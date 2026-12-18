@@ -2,7 +2,7 @@
 
 #include <string>
 
-struct CPUInfo {
+struct CPU {
     std::string vendorName; 
     std::string modelName;
     int minFrequency;  

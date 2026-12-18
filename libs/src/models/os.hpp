@@ -2,7 +2,7 @@
 
 #include <string>
 
-struct OSInfo {
+struct OS {
     std::string name; 
     std::string vendorName;
     std::string short_name; 

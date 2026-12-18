@@ -3,7 +3,7 @@
 #include <any>
 #include <string>
 
-struct DiskInfo {
+struct Disk {
     std::string vendorName; 
     std::string modelName; 
     std::string serial; 
