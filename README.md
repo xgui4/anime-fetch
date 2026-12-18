@@ -8,8 +8,6 @@ This is a work in progress experimental cross-platform version of [xgui4/wpfetch
 
 ## Dependancy/Library needed
 
-- [lfreist/hwinfo](https://github.com/lfreist/hwinfo) (Windows, GNU/Linux and MacOS only)
-  - License : [MIT](LICENSE.lib.txt)
 - GUI
   - QT 6
 
@@ -24,7 +22,6 @@ This is a work in progress experimental cross-platform version of [xgui4/wpfetch
 - Unix Like System
   - Clang++ (C++ 17)
   - CMake 3.16+ (CMake 3.19+ recommended for preset)
-  - HWinfo Library (installer helper available , only work on Linux thought for now)
   - QT Widget 6 (for the GUI)
 - Windows System requirement
   - Visual Studio 2022 or 2026 (Community Edition)
@@ -41,7 +38,6 @@ This is a work in progress experimental cross-platform version of [xgui4/wpfetch
   - QT 6+ (if dynamically linked)
   - A Working Display server like an X Server or Wayland (for system like GNU/Linux, not needed on MacOS or Windows)
 - General
-  - hwinfo lib (if dynamically linked)
 
 ## How to Run or Install
 

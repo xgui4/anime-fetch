@@ -8,13 +8,10 @@
 > The preparation script is a work in progress and may not work as intended.
 
 ```bash
-# 1. If the library not installed yet
-sudo ./prepare.sh
-
-# 2. Build the Min Size Release with CMake (CMake Required)
+# 1. Build the Min Size Release with CMake (CMake Required)
 cmake --build --preset MinSizeRel
 
-# 3.
+# 2.
 ./build/publish/cli/anime-fetch
 ```
 
